@@ -375,10 +375,10 @@ function mount(model, update, view, root_element_id) {
     return function callback() {                // and returns callback
       var updatedModel = update(action, model); // update model for the action
       empty(root);                              // clear root el before rerender
-      view(signal, updatedModel, root);         // subsequent re-rendering
+      root.appendChild(view(updatedModel, signal)); // subsequent re-rendering
     };
   };
-  view(signal, model, root);                    // render initial model (once)
+  root.appendChild(view(model, signal)); // render initial model (once)
 }
 ```
 
@@ -1708,10 +1708,10 @@ function mount(model, update, view, root_element_id) {
     return function callback() {                // and returns callback
       var updatedModel = update(action, model); // update model for the action
       empty(root);                              // clear root el before rerender
-      view(signal, updatedModel, root);         // subsequent re-rendering
+      root.appendChild(view(updatedModel, signal)); // subsequent re-rendering
     };
   };
-  view(signal, model, root);                    // render initial model (once)
+  root.appendChild(view(model, signal)); // render initial model (once)
 }
 ```
 
